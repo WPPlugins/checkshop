@@ -27,3 +27,40 @@
 	margin-top: 4px;
 	color: #8a4b00;
 }
+
+/* Live trust mark preview. The transform makes the box the containing block
+   for the header strip, side tab and bottom bar, which are position:fixed. */
+.checkshop-preview {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 640px;
+	height: 300px;
+	overflow: hidden;
+	transform: translateZ(0);
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #f6f7f7;
+}
+.checkshop-preview-target {
+	padding: 24px;
+}
+.checkshop-preview-note {
+	max-width: 640px;
+	margin: 8px 0 0;
+	padding: 8px 12px;
+	border-left: 4px solid #dba617;
+	background: #fcf9e8;
+}
+.checkshop-preview-note[hidden] {
+	display: none;
+}
+.checkshop-preview-line {
+	display: block;
+}
+.checkshop-preview-line + .checkshop-preview-line {
+	margin-top: 4px;
+}

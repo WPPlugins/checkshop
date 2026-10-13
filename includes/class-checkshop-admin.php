@@ -17,6 +17,16 @@ class CheckShop_Admin {
 	const TAB = 'checkshop';
 
 	/**
+	 * Handle of the badge loader that draws the preview on the settings tab.
+	 */
+	const PREVIEW_HANDLE = 'checkshop-badge-preview';
+
+	/**
+	 * Pricing page linked from the preview note.
+	 */
+	const PRICING_URL = 'https://checkshop.eu/pricing';
+
+	/**
 	 * Hook everything up.
 	 */
 	public static function init() {
@@ -24,6 +34,8 @@ class CheckShop_Admin {
 		add_action( 'woocommerce_settings_tabs_' . self::TAB, array( __CLASS__, 'settings_tab' ) );
 		add_action( 'woocommerce_update_options_' . self::TAB, array( __CLASS__, 'save_settings' ) );
 		add_action( 'woocommerce_admin_field_checkshop_connection', array( __CLASS__, 'render_connection_field' ) );
+		add_action( 'woocommerce_admin_field_checkshop_badge_preview', array( __CLASS__, 'render_preview_field' ) );
+		add_filter( 'wp_script_attributes', array( __CLASS__, 'preview_loader_attributes' ) );
 		add_filter( 'woocommerce_admin_settings_sanitize_option', array( __CLASS__, 'sanitize_option' ), 10, 3 );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 		add_action( 'wp_ajax_checkshop_verify_connection', array( __CLASS__, 'ajax_verify_connection' ) );
@@ -192,20 +204,23 @@ class CheckShop_Admin {
 			),
 			array(
 				'title'    => __( 'Style', 'checkshop' ),
-				'desc'     => __( 'Applies to every placement. On the Free plan CheckShop always shows the default card; the other styles, sizes and the dark theme are applied when your plan includes the badge designer (Starter and up).', 'checkshop' ),
+				'desc'     => __( 'Applies to every placement. Header strip, side tab and bottom bar take the place of the floating mark (the tab sits on the side of the chosen corner); blocks, widgets, shortcodes and the checkout then show the card. On the Free plan CheckShop always shows the default card; the other styles, sizes and the dark theme are applied when your plan includes the badge designer (Starter and up).', 'checkshop' ),
 				'id'       => 'checkshop_badge_variant',
 				'type'     => 'select',
 				'class'    => 'wc-enhanced-select',
 				'default'  => 'card',
 				'options'  => array(
-					'card'       => __( 'Card (default)', 'checkshop' ),
-					'horizontal' => __( 'Horizontal', 'checkshop' ),
-					'slim'       => __( 'Slim bar', 'checkshop' ),
-					'minimal'    => __( 'Minimal', 'checkshop' ),
-					'mini'       => __( 'Round', 'checkshop' ),
-					'bubble'     => __( 'Bubble', 'checkshop' ),
-					'sticker'    => __( 'Sticker', 'checkshop' ),
-					'stars'      => __( 'Star row', 'checkshop' ),
+					'card'          => __( 'Card (default)', 'checkshop' ),
+					'horizontal'    => __( 'Horizontal', 'checkshop' ),
+					'slim'          => __( 'Slim bar', 'checkshop' ),
+					'minimal'       => __( 'Minimal', 'checkshop' ),
+					'mini'          => __( 'Round', 'checkshop' ),
+					'bubble'        => __( 'Bubble', 'checkshop' ),
+					'sticker'       => __( 'Sticker', 'checkshop' ),
+					'stars'         => __( 'Star row', 'checkshop' ),
+					'header'        => __( 'Header strip (bar across the top of the page)', 'checkshop' ),
+					'tab'           => __( 'Side tab (on the left or right edge of the page)', 'checkshop' ),
+					'mobile-sticky' => __( 'Bottom bar (across the bottom of the page)', 'checkshop' ),
 				),
 			),
 			array(
@@ -228,6 +243,11 @@ class CheckShop_Admin {
 					'light' => __( 'Light', 'checkshop' ),
 					'dark'  => __( 'Dark', 'checkshop' ),
 				),
+			),
+			array(
+				'title'     => __( 'Preview', 'checkshop' ),
+				'type'      => 'checkshop_badge_preview',
+				'is_option' => false,
 			),
 			array(
 				'type' => 'sectionend',
@@ -304,17 +324,80 @@ class CheckShop_Admin {
 	}
 
 	/**
+	 * Row with the live preview of the trust mark. The badge loader fills the
+	 * container; assets/js/admin.js redraws it when the settings change.
+	 *
+	 * @param array $field Field definition.
+	 */
+	public static function render_preview_field( $field ) {
+		?>
+		<tr valign="top">
+			<th scope="row" class="titledesc"><?php echo esc_html( $field['title'] ); ?></th>
+			<td class="forminp">
+				<?php if ( '' === CheckShop_Plugin::shop_domain() ) : ?>
+					<p class="description"><?php esc_html_e( 'Enter a shop domain and save to see a preview.', 'checkshop' ); ?></p>
+				<?php else : ?>
+					<div class="checkshop-preview" id="checkshop-preview">
+						<div class="checkshop-preview-target" data-checkshop-badge=""></div>
+					</div>
+					<p class="checkshop-preview-note" id="checkshop-preview-note" role="status" aria-live="polite" hidden></p>
+					<p class="description"><?php esc_html_e( 'Your trust mark as loaded from checkshop.eu, with the style, size and theme chosen above. It changes as you choose; save to apply the settings to your shop.', 'checkshop' ); ?></p>
+				<?php endif; ?>
+			</td>
+		</tr>
+		<?php
+	}
+
+	/**
+	 * Whether the current admin request is the CheckShop settings tab.
+	 *
+	 * @param string $hook Current admin page.
+	 * @return bool
+	 */
+	private static function is_settings_tab( $hook ) {
+		if ( 'woocommerce_page_wc-settings' !== $hook ) {
+			return false;
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only decides whether to load assets.
+		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
+		return self::TAB === $tab;
+	}
+
+	/**
+	 * Settings for the preview loader's script tag: the saved look, drawn
+	 * inline with the "Preview" label and without the click popup.
+	 *
+	 * @param array $attributes Script tag attributes.
+	 * @return array
+	 */
+	public static function preview_loader_attributes( $attributes ) {
+		if ( ! is_array( $attributes ) || ! isset( $attributes['id'] ) || self::PREVIEW_HANDLE . '-js' !== $attributes['id'] ) {
+			return $attributes;
+		}
+		$variant = CheckShop_Plugin::option( 'checkshop_badge_variant' );
+		$look    = CheckShop_Badge::data_attributes( true );
+		return array_merge(
+			$attributes,
+			array(
+				'data-shop'     => CheckShop_Plugin::shop_domain(),
+				'data-position' => 'inline',
+				'data-variant'  => in_array( $variant, CheckShop_Badge::VARIANTS, true ) ? $variant : 'card',
+				'data-size'     => $look['data-size'],
+				'data-theme'    => $look['data-theme'],
+				'data-side'     => false !== strpos( CheckShop_Plugin::option( 'checkshop_badge_position' ), 'left' ) ? 'left' : 'right',
+				'data-preview'  => 'true',
+				'data-popup'    => 'false',
+			)
+		);
+	}
+
+	/**
 	 * Scripts and styles for the settings tab.
 	 *
 	 * @param string $hook Current admin page.
 	 */
 	public static function enqueue_assets( $hook ) {
-		if ( 'woocommerce_page_wc-settings' !== $hook ) {
-			return;
-		}
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only decides whether to load assets.
-		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
-		if ( self::TAB !== $tab ) {
+		if ( ! self::is_settings_tab( $hook ) ) {
 			return;
 		}
 
@@ -323,12 +406,35 @@ class CheckShop_Admin {
 			'checkshop-admin',
 			'checkshopAdmin',
 			array(
-				'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
-				'nonce'       => wp_create_nonce( 'checkshop_verify_connection' ),
-				'checking'    => __( 'Checking…', 'checkshop' ),
-				'requestFail' => __( 'The check could not be completed. Try again.', 'checkshop' ),
+				'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
+				'nonce'        => wp_create_nonce( 'checkshop_verify_connection' ),
+				'checking'     => __( 'Checking…', 'checkshop' ),
+				'requestFail'  => __( 'The check could not be completed. Try again.', 'checkshop' ),
+				'siteDomain'   => CheckShop_Plugin::site_domain(),
+				'overlays'     => CheckShop_Badge::OVERLAYS,
+				'pricingUrl'   => self::PRICING_URL,
+				'pricingLink'  => __( 'See the plans', 'checkshop' ),
+				'noteFree'     => __( 'Shown as a preview — on your shop this style needs Starter or higher.', 'checkshop' ),
+				'noteGeneral'  => __( 'Shown as a preview. On the Free plan your shop shows the default card; other styles, sizes and the dark theme need Starter or higher.', 'checkshop' ),
+				'noteOverlay'  => __( 'Header strip, side tab and bottom bar take the place of the floating mark. Switch on "Floating trust mark" to use them; until then your shop shows the card.', 'checkshop' ),
+				'noteNotFound' => __( 'CheckShop has no trust mark for this domain yet, so there is nothing to preview. Check the shop domain; on a staging site, enter your live shop\'s domain.', 'checkshop' ),
 			)
 		);
+
+		// The live preview uses the same CheckShop badge loader as the
+		// storefront (see "External services" in readme.txt).
+		if ( '' !== CheckShop_Plugin::shop_domain() ) {
+			wp_enqueue_script(
+				self::PREVIEW_HANDLE,
+				CheckShop_Badge::LOADER_URL,
+				array(),
+				CheckShop_Badge::LOADER_VERSION,
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		}
 		wp_enqueue_style( 'checkshop-admin', CHECKSHOP_PLUGIN_URL . 'assets/css/admin.css', array(), CHECKSHOP_VERSION );
 	}
 
@@ -375,6 +481,7 @@ class CheckShop_Admin {
 			array(
 				'message' => $message,
 				'warning' => $warning,
+				'plan'    => isset( $shop['plan'] ) ? strtoupper( sanitize_key( (string) $shop['plan'] ) ) : '',
 			)
 		);
 	}

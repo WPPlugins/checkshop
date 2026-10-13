@@ -64,6 +64,7 @@ final class CheckShop_Plugin {
 		CheckShop_Admin::init();
 		CheckShop_Badge::init();
 		CheckShop_Reviews::init();
+		CheckShop_Reviews_Embed::init();
 		CheckShop_Privacy::init();
 	}
 

@@ -11,6 +11,11 @@
  * (<div data-checkshop-badge>) and, unless its position is "inline", also
  * shows a floating mark in the chosen corner.
  *
+ * The header strip, side tab and mobile bar styles are whole-page placements:
+ * the loader draws them instead of the floating mark and leaves inline
+ * containers alone. With one of those styles a second loader
+ * (checkshop-badge-inline) fills the inline containers with the card.
+ *
  * @package CheckShop
  */
 
@@ -24,11 +29,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 class CheckShop_Badge {
 
 	const HANDLE         = 'checkshop-badge';
+	const HANDLE_INLINE  = 'checkshop-badge-inline';
 	const LOADER_URL     = 'https://checkshop.eu/badge/v1/loader.js';
 	const LOADER_VERSION = 'v1';
 
 	const POSITIONS = array( 'bottom-right', 'bottom-left', 'top-right', 'top-left' );
-	const VARIANTS  = array( 'card', 'horizontal', 'slim', 'minimal', 'mini', 'bubble', 'sticker', 'stars' );
+	const VARIANTS  = array( 'card', 'horizontal', 'slim', 'minimal', 'mini', 'bubble', 'sticker', 'stars', 'header', 'tab', 'mobile-sticky' );
+	const OVERLAYS  = array( 'header', 'tab', 'mobile-sticky' );
 	const SIZES     = array( 'sm', 'md', 'lg' );
 	const THEMES    = array( 'light', 'dark' );
 	const PAGES     = array( 'all', 'home', 'shop', 'checkout' );
@@ -48,11 +55,19 @@ class CheckShop_Badge {
 	private static $checkout_rendered = false;
 
 	/**
+	 * Whether an inline container was printed on this request.
+	 *
+	 * @var bool
+	 */
+	private static $has_inline = false;
+
+	/**
 	 * Hook everything up.
 	 */
 	public static function init() {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'register_loader' ) );
 		add_filter( 'wp_script_attributes', array( __CLASS__, 'loader_attributes' ) );
+		add_action( 'wp_footer', array( __CLASS__, 'enqueue_inline_loader' ), 5 );
 
 		add_shortcode( 'checkshop_badge', array( __CLASS__, 'shortcode' ) );
 		add_action( 'init', array( __CLASS__, 'register_block' ) );
@@ -70,16 +85,18 @@ class CheckShop_Badge {
 	 * Register the loader and enqueue it when the floating mark should show.
 	 */
 	public static function register_loader() {
-		wp_register_script(
-			self::HANDLE,
-			self::LOADER_URL,
-			array(),
-			self::LOADER_VERSION,
-			array(
-				'in_footer' => true,
-				'strategy'  => 'defer',
-			)
-		);
+		foreach ( array( self::HANDLE, self::HANDLE_INLINE ) as $handle ) {
+			wp_register_script(
+				$handle,
+				self::LOADER_URL,
+				array(),
+				self::LOADER_VERSION,
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		}
 
 		if ( '' === CheckShop_Plugin::shop_domain() ) {
 			return;
@@ -148,18 +165,43 @@ class CheckShop_Badge {
 	}
 
 	/**
+	 * Whether the chosen style is a whole-page placement (header strip, side
+	 * tab or mobile bar) rather than a mark that fits in a container.
+	 *
+	 * @return bool
+	 */
+	public static function overlay_style() {
+		return in_array( self::choice( 'checkshop_badge_variant', self::VARIANTS ), self::OVERLAYS, true );
+	}
+
+	/**
 	 * The data-* attributes the loader reads from its script tag.
 	 *
+	 * @param bool $inline_only Attributes for the loader that only fills inline containers.
 	 * @return array<string, string>
 	 */
-	public static function data_attributes() {
-		return array(
+	public static function data_attributes( $inline_only = false ) {
+		$floating = self::$floating && ! $inline_only;
+		$variant  = self::choice( 'checkshop_badge_variant', self::VARIANTS );
+		$position = $floating ? self::choice( 'checkshop_badge_position', self::POSITIONS ) : 'inline';
+
+		// A header strip, side tab or mobile bar only replaces the floating
+		// mark. Inline containers show the card.
+		if ( ! $floating && in_array( $variant, self::OVERLAYS, true ) ) {
+			$variant = 'card';
+		}
+
+		$attributes = array(
 			'data-shop'     => CheckShop_Plugin::shop_domain(),
-			'data-position' => self::$floating ? self::choice( 'checkshop_badge_position', self::POSITIONS ) : 'inline',
-			'data-variant'  => self::choice( 'checkshop_badge_variant', self::VARIANTS ),
+			'data-position' => $position,
+			'data-variant'  => $variant,
 			'data-size'     => self::choice( 'checkshop_badge_size', self::SIZES ),
 			'data-theme'    => self::choice( 'checkshop_badge_theme', self::THEMES ),
 		);
+		if ( 'tab' === $variant ) {
+			$attributes['data-side'] = false !== strpos( $position, 'left' ) ? 'left' : 'right';
+		}
+		return $attributes;
 	}
 
 	/**
@@ -170,10 +212,27 @@ class CheckShop_Badge {
 	 * @return array
 	 */
 	public static function loader_attributes( $attributes ) {
-		if ( ! is_array( $attributes ) || ! isset( $attributes['id'] ) || self::HANDLE . '-js' !== $attributes['id'] ) {
+		if ( ! is_array( $attributes ) || ! isset( $attributes['id'] ) ) {
 			return $attributes;
 		}
-		return array_merge( $attributes, self::data_attributes() );
+		if ( self::HANDLE . '-js' === $attributes['id'] ) {
+			return array_merge( $attributes, self::data_attributes() );
+		}
+		if ( self::HANDLE_INLINE . '-js' === $attributes['id'] ) {
+			return array_merge( $attributes, self::data_attributes( true ) );
+		}
+		return $attributes;
+	}
+
+	/**
+	 * With a header strip, side tab or mobile bar as floating mark, the main
+	 * loader leaves inline containers empty. A second loader fills them.
+	 * Runs before WordPress prints the footer scripts.
+	 */
+	public static function enqueue_inline_loader() {
+		if ( self::$has_inline && self::$floating && self::overlay_style() ) {
+			wp_enqueue_script( self::HANDLE_INLINE );
+		}
 	}
 
 	/**
@@ -187,6 +246,7 @@ class CheckShop_Badge {
 			return '';
 		}
 		wp_enqueue_script( self::HANDLE );
+		self::$has_inline = true;
 
 		$classes = trim( 'checkshop-badge-embed ' . $extra_class );
 		return '<div class="' . esc_attr( $classes ) . '" data-checkshop-badge=""></div>';

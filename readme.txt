@@ -4,11 +4,11 @@ Tags: trust badge, trust mark, reviews, review invitations, woocommerce
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show the free CheckShop trust mark on your WooCommerce store and invite customers to review your shop after completed orders.
+Show the free CheckShop trust mark and your latest reviews on your WooCommerce store, and invite customers to review your shop.
 
 == Description ==
 
@@ -23,8 +23,17 @@ This plugin brings that profile to your WooCommerce store.
 * Floating in a corner of the page, below the checkout form, or wherever you place it with the "CheckShop trust mark" block, the widget or the `[checkshop_badge]` shortcode.
 * Works with the classic checkout and the block checkout.
 * Uses the official CheckShop badge script, so the mark always shows your current score.
+* Eleven styles: card, horizontal, slim bar, minimal, round, bubble, sticker, star row, and three page-wide styles: a header strip, a side tab and a bottom bar.
+* A live preview on the settings page shows the chosen style, size and theme before you save.
 
-On the Free plan CheckShop shows the default card. With a paid plan (Starter and up) the style, size and dark theme you choose in the settings are applied too.
+On the Free plan CheckShop shows the default card. With a paid plan (Starter and up) the style, size and dark theme you choose in the settings are applied too. The preview on the settings page shows every style, marked "Preview", so you can see what a plan would give you.
+
+= Latest reviews, free for every shop =
+
+* Shows the latest reviews of your shop on CheckShop, with stars, the reviewer's name and a "Verified" mark for verified purchases, plus links to all reviews and to write one.
+* Place it with the "CheckShop reviews" block, the "CheckShop reviews" widget or the `[checkshop_reviews]` shortcode.
+* Choose the number of reviews (1 to 12), the minimum rating, a light or dark theme, your own title and a compact layout.
+* The built-in texts follow your site's language (English, Dutch, German, French, Spanish, Italian, Portuguese, Swedish, Polish, Danish).
 
 = Review invitations =
 
@@ -63,6 +72,8 @@ See [checkshop.eu/pricing](https://checkshop.eu/pricing) for the current plans.
 
 To place the trust mark yourself, add the "CheckShop trust mark" block, the "CheckShop trust mark" widget, or the `[checkshop_badge]` shortcode.
 
+To show your latest reviews, add the "CheckShop reviews" block or widget, or the shortcode `[checkshop_reviews]`. The shortcode takes these optional attributes: `limit` (1 to 12, default 3), `min_rating` (1 to 5, default 4), `theme` (`light` or `dark`), `title` (your own heading; leave it out for CheckShop's heading in your visitor's language) and `compact` (`true` for shorter review texts). Example: `[checkshop_reviews limit="5" min_rating="4" theme="dark" title="What our customers say"]`.
+
 == Frequently Asked Questions ==
 
 = Do I need a CheckShop account or API key for the trust mark? =
@@ -83,7 +94,15 @@ On the Free plan CheckShop always shows the default card. Styles, sizes and the 
 
 = Can I show different styles in different places? =
 
-No. One style, size and theme applies to every placement on the page.
+No. One style, size and theme applies to every placement on the page. The header strip, side tab and bottom bar are page-wide: they take the place of the floating mark, and the block, widget, shortcode and checkout mark then show the card.
+
+= Why does the preview show a style my shop does not show? =
+
+The preview on the settings page shows every style, marked "Preview", so you can choose one. On the Free plan your shop shows the default card; the other styles, sizes and the dark theme need the Starter plan or higher. See [checkshop.eu/pricing](https://checkshop.eu/pricing).
+
+= How do I show my latest reviews? =
+
+Add the "CheckShop reviews" block or widget, or the `[checkshop_reviews]` shortcode. It is free and needs no API key. It shows approved reviews of the shop domain set under WooCommerce > Settings > CheckShop, once CheckShop has checked and listed your shop. Until there are reviews with the minimum rating, it shows links to your profile and to write a review.
 
 = An order says "Invitation not sent". What now? =
 
@@ -99,11 +118,15 @@ Its settings are removed and pending invitations are cancelled. Order notes and 
 
 == External services ==
 
-This plugin connects to CheckShop (checkshop.eu), run by the makers of this plugin, in two ways.
+This plugin connects to CheckShop (checkshop.eu), run by the makers of this plugin, in four ways.
 
 1. Trust mark. On pages that show the trust mark, the visitor's browser loads the script https://checkshop.eu/badge/v1/loader.js and then fetches the public badge data (name, score, review count and rating) for your shop's domain from https://checkshop.eu/api/v1/badge/{your-domain}. This happens on every page view where the mark is shown, so the score is always current. What is sent: your shop's domain, plus what any browser sends when it loads a file from another website (the visitor's IP address, browser user agent and the page address as referrer). No order or customer data is sent. Turn off the floating mark and the checkout mark, and do not use the block, widget or shortcode, to stop these requests.
 
-2. Review invitations. Only when "Send invitations" is on and an API key is entered: for each completed order, after the delay you choose (or when you click "Send invitation now"), your WordPress site sends the customer's name, e-mail address and order number, with your API key, to https://checkshop.eu/api/v1/invitations. CheckShop uses them to e-mail the customer a link to review your shop. When you click "Check connection", your site sends your API key to https://checkshop.eu/api/v1/verify to see which shop and plan it belongs to.
+2. Latest-reviews widget. On pages with the "CheckShop reviews" block, widget or `[checkshop_reviews]` shortcode, the visitor's browser loads the script https://checkshop.eu/reviews/v1/loader.js and then fetches your shop's latest approved reviews (shop name, reviewer names, ratings, titles, texts and dates) from https://checkshop.eu/api/v1/reviews/widget/{your-domain}?limit={number}&minRating={stars}. What is sent: your shop's domain and the number of reviews and minimum rating you chose, plus what any browser sends when it loads a file from another website (IP address, user agent, referrer). No order or customer data is sent. Remove the block, widget and shortcode to stop these requests.
+
+3. Settings preview. When you open WooCommerce > Settings > CheckShop, your browser loads https://checkshop.eu/badge/v1/loader.js and fetches the public badge data for the shop domain from https://checkshop.eu/api/v1/badge/{your-domain}, to show a preview of the trust mark. It sends the same as the trust mark above, from your own browser, and only on that settings page.
+
+4. Review invitations. Only when "Send invitations" is on and an API key is entered: for each completed order, after the delay you choose (or when you click "Send invitation now"), your WordPress site sends the customer's name, e-mail address and order number, with your API key, to https://checkshop.eu/api/v1/invitations. CheckShop uses them to e-mail the customer a link to review your shop. When you click "Check connection", your site sends your API key to https://checkshop.eu/api/v1/verify to see which shop and plan it belongs to.
 
 CheckShop terms of service: https://checkshop.eu/terms
 CheckShop privacy policy: https://checkshop.eu/privacy
@@ -116,6 +139,12 @@ CheckShop privacy policy: https://checkshop.eu/privacy
 4. The review invitation status on an order.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: show your latest CheckShop reviews with the "CheckShop reviews" block, the "CheckShop reviews" widget or the `[checkshop_reviews]` shortcode (number of reviews, minimum rating, theme, title, compact layout). Free on every plan.
+* New: live preview of the trust mark on the settings page, which follows the style, size and theme you choose. It says when a style needs a paid plan.
+* New styles: header strip, side tab and bottom bar.
+* The suggested privacy policy text now mentions the reviews widget.
 
 = 1.1.1 =
 * Admin notices now only appear on the screen where you can act on them.
@@ -137,6 +166,9 @@ CheckShop privacy policy: https://checkshop.eu/privacy
 * First release.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Adds a free latest-reviews block, widget and shortcode, a live trust mark preview on the settings page, and three page-wide styles.
 
 = 1.1.0 =
 Fixes the trust mark, which did not show in 1.0.0. Check WooCommerce > Settings > CheckShop after updating.

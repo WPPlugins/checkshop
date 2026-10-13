@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "checkshop/reviews",
+	"version": "1.2.0",
+	"title": "CheckShop reviews",
+	"category": "widgets",
+	"icon": "star-filled",
+	"description": "Shows the latest reviews of your shop on CheckShop.",
+	"keywords": [ "checkshop", "reviews", "testimonials", "rating" ],
+	"textdomain": "checkshop",
+	"attributes": {
+		"limit": { "type": "integer", "default": 3 },
+		"minRating": { "type": "integer", "default": 4 },
+		"theme": { "type": "string", "enum": [ "light", "dark" ], "default": "light" },
+		"title": { "type": "string", "default": "" },
+		"compact": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "file:./index.js"
+}

@@ -31,7 +31,7 @@ class CheckShop_Privacy {
 			return;
 		}
 
-		$content  = '<p>' . esc_html__( 'This shop shows a trust mark from CheckShop (checkshop.eu). To show it, your browser loads a script and the shop\'s public score from checkshop.eu, which means checkshop.eu receives your IP address and browser details like any website you visit.', 'checkshop' ) . '</p>';
+		$content  = '<p>' . esc_html__( 'This shop shows a trust mark and customer reviews from CheckShop (checkshop.eu). To show them, your browser loads a script and the shop\'s public score or reviews from checkshop.eu, which means checkshop.eu receives your IP address and browser details like any website you visit.', 'checkshop' ) . '</p>';
 		$content .= '<p>' . esc_html__( 'If this shop has review invitations switched on, your name, e-mail address and order number are sent to CheckShop after your order is completed, so that CheckShop can e-mail you a link to review the shop.', 'checkshop' ) . '</p>';
 		$content .= '<p>' . sprintf(
 			/* translators: %s: link to the CheckShop privacy policy */
