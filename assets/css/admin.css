@@ -1,0 +1,29 @@
+/* CheckShop settings */
+#checkshop-verify-result {
+	display: inline-block;
+	margin-left: 10px;
+	padding: 4px 10px;
+	border-radius: 4px;
+	vertical-align: middle;
+}
+#checkshop-verify-result:empty {
+	display: none;
+}
+#checkshop-verify-result.is-loading {
+	color: #4b5563;
+}
+#checkshop-verify-result.is-success {
+	background: #ecfdf5;
+	border: 1px solid #a7f3d0;
+	color: #047857;
+}
+#checkshop-verify-result.is-error {
+	background: #fcf0f1;
+	border: 1px solid #f0b8bd;
+	color: #b32d2e;
+}
+#checkshop-verify-result .checkshop-warning {
+	display: block;
+	margin-top: 4px;
+	color: #8a4b00;
+}

@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "checkshop/badge",
+	"version": "1.1.0",
+	"title": "CheckShop trust mark",
+	"category": "widgets",
+	"icon": "shield",
+	"description": "Shows your CheckShop trust mark. Style, size and theme are set under WooCommerce > Settings > CheckShop.",
+	"keywords": [ "checkshop", "trust", "reviews", "badge" ],
+	"textdomain": "checkshop",
+	"supports": {
+		"html": false,
+		"align": [ "left", "center", "right" ],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "file:./index.js"
+}
