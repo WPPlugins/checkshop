@@ -50,7 +50,7 @@ class CheckShop_API {
 	 * Send a request and normalise the answer.
 	 *
 	 * The server decides what the shop's plan allows. Any refusal (for
-	 * example HTTP 403 for a plan without API access) is passed back with the
+	 * example HTTP 429 when the monthly invitation limit is reached) is passed back with the
 	 * server's own message so the store owner sees exactly why.
 	 *
 	 * @param string $method   HTTP method.
@@ -113,7 +113,7 @@ class CheckShop_API {
 			);
 		}
 
-		// /invitations answers { error: "plan_free", detail: "<sentence>" };
+		// /invitations answers { error: "plan_limit", detail: "<sentence>" };
 		// other endpoints answer { error: "<sentence>" }. Prefer the sentence.
 		$server_message = '';
 		if ( ! empty( $data['detail'] ) && is_string( $data['detail'] ) ) {

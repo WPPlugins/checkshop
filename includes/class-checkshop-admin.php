@@ -137,7 +137,7 @@ class CheckShop_Admin {
 
 		$invitations_desc = sprintf(
 			/* translators: 1: link to the CheckShop dashboard, 2: link to the CheckShop privacy policy */
-			__( 'CheckShop can e-mail your customers a link to review your shop after their order is completed. Review invitations are included from the Starter plan (25 a month) and are unlimited from Pro. This plugin sends them with your API key, and API access comes with the Pro plan and up. The API key is only needed for review invitations; the trust mark works without it. Find the key in %1$s under Badge.<br><br>When invitations are on, the customer\'s name, e-mail address and order number are sent to checkshop.eu for each completed order. Mention this in your own privacy policy. Read %2$s.', 'checkshop' ),
+			__( 'CheckShop can e-mail your customers a link to review your shop after their order is completed. Review invitations are included on every plan: 10 a month on Free, 25 on Starter and unlimited from Pro. This plugin sends them with your API key, which works on every plan. The API key is only needed for review invitations; the trust mark works without it. Find the key in %1$s under Badge.<br><br>When invitations are on, the customer\'s name, e-mail address and order number are sent to checkshop.eu for each completed order. Mention this in your own privacy policy. Read %2$s.', 'checkshop' ),
 			'<a href="' . esc_url( CHECKSHOP_APP_URL . '/dashboard/badge' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'your CheckShop dashboard', 'checkshop' ) . '</a>',
 			'<a href="' . esc_url( CHECKSHOP_APP_URL . '/privacy' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'the CheckShop privacy policy', 'checkshop' ) . '</a>'
 		);

@@ -4,7 +4,7 @@ Tags: trust badge, trust mark, reviews, review invitations, woocommerce
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,15 +42,15 @@ On the Free plan CheckShop shows the default card. With a paid plan (Starter and
 * Each order shows whether the invitation is scheduled, sent or refused, with the reason CheckShop gave.
 * A "Send invitation now" button on the order screen.
 
-Review invitations are included from the Starter plan (25 a month) and are unlimited from Pro. This plugin sends them with your shop's API key, and API access comes with the Pro plan and up. CheckShop's server decides what your plan allows; if it refuses an invitation, the plugin shows its answer on the order.
+Review invitations are included on every plan: 10 a month on Free, 25 on Starter and unlimited from Pro. This plugin sends them with your shop's API key, which works on every plan. CheckShop's server decides what your plan allows; if it refuses an invitation, the plugin shows its answer on the order.
 
 = Plans =
 
 All prices are per month, excluding VAT.
 
-* Free: public profile, score, basic trust mark, latest-reviews widget, dashboard and the weekly check.
+* Free: public profile, score, basic trust mark, latest-reviews widget, 10 review invitations a month, dashboard and the weekly check.
 * Starter, €4.99: badge designer (styles, sizes, dark theme), 25 review invitations a month.
-* Pro, €9.99: everything in Starter, unlimited review invitations, WooCommerce and Shopify integration (invitations from your orders), API.
+* Pro, €9.99: everything in Starter, unlimited review invitations from your orders, API.
 * Business, €24.99: up to 5 domains, review import, white-label badge, priority support.
 * Enterprise, €49.99.
 
@@ -82,7 +82,7 @@ No. The trust mark only needs your shop's domain. You can claim your free profil
 
 = What is the API key for? =
 
-Only for review invitations. The plugin sends it with each invitation and with "Check connection". API access is part of the Pro plan and up.
+Only for review invitations. The plugin sends it with each invitation and with "Check connection". The key works on every plan, Free included.
 
 = Why does the trust mark not show? =
 
@@ -106,7 +106,7 @@ Add the "CheckShop reviews" block or widget, or the `[checkshop_reviews]` shortc
 
 = An order says "Invitation not sent". What now? =
 
-The box on the order shows the reason CheckShop gave, for example that your plan does not include API access or that the monthly limit is reached. Fix the cause and click "Send invitation now".
+The box on the order shows the reason CheckShop gave, for example that the monthly limit of your plan is reached (10 on Free, 25 on Starter). Fix the cause and click "Send invitation now".
 
 = Does the plugin send the same customer more than one invitation? =
 
@@ -140,6 +140,10 @@ CheckShop privacy policy: https://checkshop.eu/privacy
 
 == Changelog ==
 
+= 1.2.1 =
+* Review invitations now work on every plan: the Free plan sends 10 a month, Starter 25, Pro and up unlimited. The API key works on every plan for invitations and "Check connection".
+* Updated the texts about plans in the settings and in this readme.
+
 = 1.2.0 =
 * New: show your latest CheckShop reviews with the "CheckShop reviews" block, the "CheckShop reviews" widget or the `[checkshop_reviews]` shortcode (number of reviews, minimum rating, theme, title, compact layout). Free on every plan.
 * New: live preview of the trust mark on the settings page, which follows the style, size and theme you choose. It says when a style needs a paid plan.
@@ -166,6 +170,9 @@ CheckShop privacy policy: https://checkshop.eu/privacy
 * First release.
 
 == Upgrade Notice ==
+
+= 1.2.1 =
+Review invitations now work on every plan, including Free (10 a month).
 
 = 1.2.0 =
 Adds a free latest-reviews block, widget and shortcode, a live trust mark preview on the settings page, and three page-wide styles.

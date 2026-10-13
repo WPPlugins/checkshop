@@ -3,7 +3,7 @@
  * Plugin Name:       CheckShop
  * Plugin URI:        https://checkshop.eu/docs/woocommerce
  * Description:       Shows the CheckShop trust mark and your latest CheckShop reviews on your WooCommerce store, and can send CheckShop review invitations after completed orders.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -43,7 +43,7 @@ function checkshop_old_version_notice() {
 	echo '</p></div>';
 }
 
-define( 'CHECKSHOP_VERSION', '1.2.0' );
+define( 'CHECKSHOP_VERSION', '1.2.1' );
 define( 'CHECKSHOP_PLUGIN_FILE', __FILE__ );
 define( 'CHECKSHOP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CHECKSHOP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
