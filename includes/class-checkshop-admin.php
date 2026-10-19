@@ -108,6 +108,8 @@ class CheckShop_Admin {
 				return (string) min( 30, max( 0, absint( $value ) ) );
 			case 'checkshop_api_key':
 				return trim( sanitize_text_field( (string) $value ) );
+			case 'checkshop_verify_code':
+				return CheckShop_Plugin::sanitize_verify_code( (string) $raw_value );
 		}
 
 		if ( isset( $option['type'] ) && 'select' === $option['type'] && isset( $option['options'] ) ) {
@@ -301,6 +303,33 @@ class CheckShop_Admin {
 			array(
 				'type' => 'sectionend',
 				'id'   => 'checkshop_reviews_section',
+			),
+
+			array(
+				'title' => __( 'Claim your profile', 'checkshop' ),
+				'type'  => 'title',
+				'desc'  => sprintf(
+					/* translators: %s: link to the CheckShop claim page */
+					__( 'No e-mail address on your shop\'s domain? Sign in on %s, choose "No e-mail address on your domain?" and copy the verification code shown there. Paste it below and save, then click "Verify now" on CheckShop. The plugin adds the code to your pages as a meta tag. If you use a caching plugin, clear its cache after saving.', 'checkshop' ),
+					'<a href="' . esc_url( CHECKSHOP_APP_URL . '/claim' ) . '" target="_blank" rel="noopener noreferrer">checkshop.eu/claim</a>'
+				),
+				'id'    => 'checkshop_claim_section',
+			),
+			array(
+				'title'       => __( 'Verification code', 'checkshop' ),
+				'desc'        => __( 'Leave empty when you do not need it. You can remove it once your profile is claimed.', 'checkshop' ),
+				'id'          => 'checkshop_verify_code',
+				'type'        => 'text',
+				'default'     => '',
+				'css'         => 'min-width:300px',
+				'custom_attributes' => array(
+					'autocomplete' => 'off',
+					'spellcheck'   => 'false',
+				),
+			),
+			array(
+				'type' => 'sectionend',
+				'id'   => 'checkshop_claim_section',
 			),
 		);
 	}

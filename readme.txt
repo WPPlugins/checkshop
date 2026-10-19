@@ -1,10 +1,10 @@
 === CheckShop ===
-Contributors: checkshop
+Contributors: printen
 Tags: trust badge, trust mark, reviews, review invitations, woocommerce
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,10 @@ To show your latest reviews, add the "CheckShop reviews" block or widget, or the
 
 No. The trust mark only needs your shop's domain. You can claim your free profile on [checkshop.eu](https://checkshop.eu/claim) to manage it, reply to reviews and see your checks.
 
+= I have no e-mail address on my shop's domain. How do I claim my profile? =
+
+Sign in on [checkshop.eu/claim](https://checkshop.eu/claim), choose "No e-mail address on your domain?" and enter your shop's domain. Copy the code CheckShop shows, paste it under WooCommerce > Settings > CheckShop > Verification code and save. Then click "Verify now" on checkshop.eu. The plugin adds the code to your pages as a `<meta name="checkshop-verify">` tag; nothing else is sent. If you use a caching plugin, clear its cache first.
+
 = What is the API key for? =
 
 Only for review invitations. The plugin sends it with each invitation and with "Check connection". The key works on every plan, Free included.
@@ -140,6 +144,9 @@ CheckShop privacy policy: https://checkshop.eu/privacy
 
 == Changelog ==
 
+= 1.2.2 =
+* New: "Verification code" setting. Paste the code from checkshop.eu/claim and the plugin adds the CheckShop verification meta tag to your pages, so you can claim your shop profile without an e-mail address on your shop's domain.
+
 = 1.2.1 =
 * Review invitations now work on every plan: the Free plan sends 10 a month, Starter 25, Pro and up unlimited. The API key works on every plan for invitations and "Check connection".
 * Updated the texts about plans in the settings and in this readme.
@@ -170,6 +177,9 @@ CheckShop privacy policy: https://checkshop.eu/privacy
 * First release.
 
 == Upgrade Notice ==
+
+= 1.2.2 =
+Adds a "Verification code" setting to claim your CheckShop profile without an e-mail address on your domain.
 
 = 1.2.1 =
 Review invitations now work on every plan, including Free (10 a month).

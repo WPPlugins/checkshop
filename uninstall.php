@@ -26,6 +26,7 @@ $checkshop_options = array(
 	'checkshop_invite_delay',
 	'checkshop_shop_id',
 	'checkshop_invite_statuses',
+	'checkshop_verify_code',
 );
 
 foreach ( $checkshop_options as $checkshop_option ) {

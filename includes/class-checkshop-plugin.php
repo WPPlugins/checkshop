@@ -31,6 +31,7 @@ final class CheckShop_Plugin {
 		'checkshop_api_key'        => '',
 		'checkshop_auto_invite'    => 'no',
 		'checkshop_invite_delay'   => '7',
+		'checkshop_verify_code'    => '',
 	);
 
 	/**
@@ -56,6 +57,9 @@ final class CheckShop_Plugin {
 	 * Start the components once all plugins are loaded.
 	 */
 	public static function boot() {
+		// Printed even without WooCommerce, so a saved code keeps working.
+		add_action( 'wp_head', array( __CLASS__, 'print_verify_meta' ), 1 );
+
 		if ( ! class_exists( 'WooCommerce' ) ) {
 			add_action( 'admin_notices', array( __CLASS__, 'missing_woocommerce_notice' ) );
 			return;
@@ -80,6 +84,34 @@ final class CheckShop_Plugin {
 		echo '<div class="notice notice-error"><p>';
 		esc_html_e( 'CheckShop needs WooCommerce. Install and activate WooCommerce to use it.', 'checkshop' );
 		echo '</p></div>';
+	}
+
+	/**
+	 * Clean a CheckShop verification code: CheckShop issues lower-case hex.
+	 *
+	 * @param string $value Raw input, possibly the whole meta tag.
+	 * @return string The code, or '' when there is none.
+	 */
+	public static function sanitize_verify_code( $value ) {
+		$value = strtolower( trim( (string) $value ) );
+		// Someone may paste the whole tag; keep only its content value.
+		if ( preg_match( '/content\s*=\s*["\']([^"\']*)["\']/', $value, $match ) ) {
+			$value = $match[1];
+		}
+		$value = preg_replace( '/[^a-f0-9]/', '', $value );
+		return substr( $value, 0, 128 );
+	}
+
+	/**
+	 * Print the verification tag CheckShop looks for on the home page when
+	 * someone claims the shop profile with a site code.
+	 */
+	public static function print_verify_meta() {
+		$code = self::sanitize_verify_code( self::option( 'checkshop_verify_code' ) );
+		if ( '' === $code ) {
+			return;
+		}
+		echo '<meta name="checkshop-verify" content="' . esc_attr( $code ) . '">' . "\n";
 	}
 
 	/**
