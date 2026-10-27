@@ -206,13 +206,13 @@ class CheckShop_Admin {
 			),
 			array(
 				'title'    => __( 'Style', 'checkshop' ),
-				'desc'     => __( 'Applies to every placement. Header strip, side tab and bottom bar take the place of the floating mark (the tab sits on the side of the chosen corner); blocks, widgets, shortcodes and the checkout then show the card. On the Free plan CheckShop always shows the default card; the other styles, sizes and the dark theme are applied when your plan includes the badge designer (Starter and up).', 'checkshop' ),
+				'desc'     => __( 'Applies to every placement. Header strip, side tab and bottom bar take the place of the floating mark (the tab sits on the side of the chosen corner); blocks, widgets, shortcodes and the checkout then show the card. On the Free plan CheckShop always shows the compact card in your chosen size; the other styles and the dark theme are applied when your plan includes the badge designer (Starter and up).', 'checkshop' ),
 				'id'       => 'checkshop_badge_variant',
 				'type'     => 'select',
 				'class'    => 'wc-enhanced-select',
 				'default'  => 'card',
 				'options'  => array(
-					'card'          => __( 'Card (default)', 'checkshop' ),
+					'card'          => __( 'Compact card (default)', 'checkshop' ),
 					'horizontal'    => __( 'Horizontal', 'checkshop' ),
 					'slim'          => __( 'Slim bar', 'checkshop' ),
 					'minimal'       => __( 'Minimal', 'checkshop' ),
@@ -227,6 +227,7 @@ class CheckShop_Admin {
 			),
 			array(
 				'title'   => __( 'Size', 'checkshop' ),
+				'desc'    => __( 'All sizes stay compact, including Large. Medium is recommended. Size and visitor dismissal work on every plan.', 'checkshop' ),
 				'id'      => 'checkshop_badge_size',
 				'type'    => 'select',
 				'default' => 'md',
@@ -444,7 +445,7 @@ class CheckShop_Admin {
 				'pricingUrl'   => self::PRICING_URL,
 				'pricingLink'  => __( 'See the plans', 'checkshop' ),
 				'noteFree'     => __( 'Shown as a preview — on your shop this style needs Starter or higher.', 'checkshop' ),
-				'noteGeneral'  => __( 'Shown as a preview. On the Free plan your shop shows the default card; other styles, sizes and the dark theme need Starter or higher.', 'checkshop' ),
+				'noteGeneral'  => __( 'Shown as a preview. On the Free plan your shop shows the default card; other styles and the dark theme need Starter or higher.', 'checkshop' ),
 				'noteOverlay'  => __( 'Header strip, side tab and bottom bar take the place of the floating mark. Switch on "Floating trust mark" to use them; until then your shop shows the card.', 'checkshop' ),
 				'noteNotFound' => __( 'CheckShop has no trust mark for this domain yet, so there is nothing to preview. Check the shop domain; on a staging site, enter your live shop\'s domain.', 'checkshop' ),
 			)

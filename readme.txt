@@ -4,7 +4,7 @@ Tags: trust badge, trust mark, reviews, review invitations, woocommerce
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,7 +49,7 @@ Review invitations are included on every plan: 10 a month on Free, 25 on Starter
 All prices are per month, excluding VAT.
 
 * Free: public profile, score, basic trust mark, latest-reviews widget, 10 review invitations a month, dashboard and the weekly check.
-* Starter, €4.99: badge designer (styles, sizes, dark theme), 25 review invitations a month.
+* Starter, €4.99: badge designer (styles, dark theme), 25 review invitations a month.
 * Pro, €9.99: everything in Starter, unlimited review invitations from your orders, API.
 * Business, €24.99: up to 5 domains, review import, white-label badge, priority support.
 * Enterprise, €49.99.
@@ -94,7 +94,7 @@ The mark only shows for a domain that CheckShop knows. Check that the shop domai
 
 = Why does my trust mark look like the default card? =
 
-On the Free plan CheckShop always shows the default card. Styles, sizes and the dark theme are part of the badge designer on the Starter plan and up.
+On the Free plan CheckShop shows the compact default card in your chosen size. Small, Medium and Large all stay discreet. Visitors can close the floating mark for 7 days when enabled in settings. Other styles and the dark theme are part of the badge designer on the Starter plan and up.
 
 = Can I show different styles in different places? =
 
@@ -102,7 +102,7 @@ No. One style, size and theme applies to every placement on the page. The header
 
 = Why does the preview show a style my shop does not show? =
 
-The preview on the settings page shows every style, marked "Preview", so you can choose one. On the Free plan your shop shows the default card; the other styles, sizes and the dark theme need the Starter plan or higher. See [checkshop.eu/pricing](https://checkshop.eu/pricing).
+The preview on the settings page shows every style, marked "Preview", so you can choose one. On the Free plan your shop shows the default card; the other styles and the dark theme need the Starter plan or higher. See [checkshop.eu/pricing](https://checkshop.eu/pricing).
 
 = How do I show my latest reviews? =
 
@@ -144,6 +144,11 @@ CheckShop privacy policy: https://checkshop.eu/privacy
 
 == Changelog ==
 
+= 1.2.3 =
+* Compact trust marks in every size, including Large, using the central CheckShop renderer. Existing installations receive the smaller designs automatically.
+* Size selection is available on the Free plan. Updated settings and live preview plan notices.
+* Optional visitor close button for floating marks, remembered for 7 days.
+
 = 1.2.2 =
 * New: "Verification code" setting. Paste the code from checkshop.eu/claim and the plugin adds the CheckShop verification meta tag to your pages, so you can claim your shop profile without an e-mail address on your shop's domain.
 
@@ -177,6 +182,9 @@ CheckShop privacy policy: https://checkshop.eu/privacy
 * First release.
 
 == Upgrade Notice ==
+
+= 1.2.3 =
+Compact trust marks, size selection on Free and an optional close button. Existing settings are preserved.
 
 = 1.2.2 =
 Adds a "Verification code" setting to claim your CheckShop profile without an e-mail address on your domain.

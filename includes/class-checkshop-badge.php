@@ -198,6 +198,9 @@ class CheckShop_Badge {
 			'data-size'     => self::choice( 'checkshop_badge_size', self::SIZES ),
 			'data-theme'    => self::choice( 'checkshop_badge_theme', self::THEMES ),
 		);
+		if ( $floating && 'yes' === CheckShop_Plugin::option( 'checkshop_badge_dismissable' ) ) {
+			$attributes['data-dismissable'] = 'true';
+		}
 		if ( 'tab' === $variant ) {
 			$attributes['data-side'] = false !== strpos( $position, 'left' ) ? 'left' : 'right';
 		}

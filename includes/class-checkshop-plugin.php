@@ -27,6 +27,7 @@ final class CheckShop_Plugin {
 		'checkshop_badge_variant'  => 'card',
 		'checkshop_badge_size'     => 'md',
 		'checkshop_badge_theme'    => 'light',
+		'checkshop_badge_dismissable' => 'no',
 		'checkshop_checkout_badge' => 'yes',
 		'checkshop_api_key'        => '',
 		'checkshop_auto_invite'    => 'no',

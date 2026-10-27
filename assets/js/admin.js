@@ -37,6 +37,7 @@
 		var $note = $( '#checkshop-preview-note' );
 		var $variant = $( '#checkshop_badge_variant' );
 		var $size = $( '#checkshop_badge_size' );
+		var $dismissable = $( '#checkshop_badge_dismissable' );
 		var $theme = $( '#checkshop_badge_theme' );
 		var $position = $( '#checkshop_badge_position' );
 		var $enabled = $( '#checkshop_badge_enabled' );
@@ -52,6 +53,7 @@
 		function look() {
 			return {
 				variant: $variant.val() || 'card',
+				dismissable: $dismissable.is( ':checked' ),
 				size: $size.val() || 'md',
 				theme: $theme.val() || 'light',
 				side: /left/.test( $position.val() || '' ) ? 'left' : 'right',
@@ -73,7 +75,7 @@
 
 		updateNote = function () {
 			var current = look();
-			var paidLook = 'card' !== current.variant || 'md' !== current.size || 'light' !== current.theme;
+			var paidLook = 'card' !== current.variant || 'light' !== current.theme;
 			var isFree = 'basic' === tier || 'FREE' === plan;
 
 			$note.empty();
@@ -104,7 +106,7 @@
 		};
 
 		// Style is a selectWoo field, which fires jQuery change events.
-		$variant.add( $size ).add( $theme ).add( $position ).add( $enabled ).add( $domain ).on( 'change', redraw );
+		$variant.add( $dismissable ).add( $size ).add( $theme ).add( $position ).add( $enabled ).add( $domain ).on( 'change', redraw );
 		updateNote();
 	}
 
