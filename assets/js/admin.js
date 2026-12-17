@@ -75,16 +75,12 @@
 
 		updateNote = function () {
 			var current = look();
-			var paidLook = 'card' !== current.variant || 'light' !== current.theme;
-			var isFree = 'basic' === tier || 'FREE' === plan;
 
+			// Every style, size and theme is available on every plan, so the
+			// preview no longer warns about plans; only white-label is paid.
 			$note.empty();
 			if ( 'error' === tier ) {
 				addLine( cfg.noteNotFound || '', false );
-			} else if ( paidLook && isFree ) {
-				addLine( cfg.noteFree || '', true );
-			} else if ( paidLook && 'full' !== tier ) {
-				addLine( cfg.noteGeneral || '', true );
 			}
 			if ( -1 !== $.inArray( current.variant, overlays ) && ! $enabled.is( ':checked' ) ) {
 				addLine( cfg.noteOverlay || '', false );

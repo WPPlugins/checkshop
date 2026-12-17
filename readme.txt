@@ -4,7 +4,7 @@ Tags: trust badge, trust mark, reviews, review invitations, woocommerce
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,7 +26,7 @@ This plugin brings that profile to your WooCommerce store.
 * Eleven styles: card, horizontal, slim bar, minimal, round, bubble, sticker, star row, and three page-wide styles: a header strip, a side tab and a bottom bar.
 * A live preview on the settings page shows the chosen style, size and theme before you save.
 
-On the Free plan CheckShop shows the default card. With a paid plan (Starter and up) the style, size and dark theme you choose in the settings are applied too. The preview on the settings page shows every style, marked "Preview", so you can see what a plan would give you.
+Every style, size and theme works on every plan, including Free. Only the white-label mark (without the CheckShop name) is part of the Business plan.
 
 = Latest reviews, free for every shop =
 
@@ -48,8 +48,8 @@ Review invitations are included on every plan: 10 a month on Free, 25 on Starter
 
 All prices are per month, excluding VAT.
 
-* Free: public profile, score, basic trust mark, latest-reviews widget, 10 review invitations a month, dashboard and the weekly check.
-* Starter, €4.99: badge designer (styles, dark theme), 25 review invitations a month.
+* Free: public profile, score, trust mark in every style, size and theme, latest-reviews widget, 10 review invitations a month, dashboard and the weekly check.
+* Starter, €4.99: 25 review invitations a month.
 * Pro, €9.99: everything in Starter, unlimited review invitations from your orders, API.
 * Business, €24.99: up to 5 domains, review import, white-label badge, priority support.
 * Enterprise, €49.99.
@@ -92,17 +92,13 @@ Only for review invitations. The plugin sends it with each invitation and with "
 
 The mark only shows for a domain that CheckShop knows. Check that the shop domain in the settings is the one on your CheckShop profile. On a local or staging site, enter your live shop's domain.
 
-= Why does my trust mark look like the default card? =
+= Which styles can I use on the Free plan? =
 
-On the Free plan CheckShop shows the compact default card in your chosen size. Small, Medium and Large all stay discreet. Visitors can close the floating mark for 7 days when enabled in settings. Other styles and the dark theme are part of the badge designer on the Starter plan and up.
+All of them. Every style, size and the dark theme work on every plan. Visitors can close the floating mark for 7 days when you enable that in the settings.
 
 = Can I show different styles in different places? =
 
 No. One style, size and theme applies to every placement on the page. The header strip, side tab and bottom bar are page-wide: they take the place of the floating mark, and the block, widget, shortcode and checkout mark then show the card.
-
-= Why does the preview show a style my shop does not show? =
-
-The preview on the settings page shows every style, marked "Preview", so you can choose one. On the Free plan your shop shows the default card; the other styles and the dark theme need the Starter plan or higher. See [checkshop.eu/pricing](https://checkshop.eu/pricing).
 
 = How do I show my latest reviews? =
 
@@ -144,6 +140,9 @@ CheckShop privacy policy: https://checkshop.eu/privacy
 
 == Changelog ==
 
+= 1.2.4 =
+* Every style, size and theme now works on every plan, including Free. The settings page no longer says a style needs Starter.
+
 = 1.2.3 =
 * Compact trust marks in every size, including Large, using the central CheckShop renderer. Existing installations receive the smaller designs automatically.
 * Size selection is available on the Free plan. Updated settings and live preview plan notices.
@@ -182,6 +181,9 @@ CheckShop privacy policy: https://checkshop.eu/privacy
 * First release.
 
 == Upgrade Notice ==
+
+= 1.2.4 =
+Every style, size and theme now works on the Free plan. Updated settings texts.
 
 = 1.2.3 =
 Compact trust marks, size selection on Free and an optional close button. Existing settings are preserved.
